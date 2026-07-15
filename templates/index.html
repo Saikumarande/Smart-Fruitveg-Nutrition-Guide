@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nutrition Discovery Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-content">
+          <div class="top-bar">
+            <div class="header-copy">
+              <p class="eyebrow">Personal wellness intelligence</p>
+              <h1>Smart Fruit and Vegetable Nutrition Guide</h1>
+            </div>
+            <div class="header-actions">
+              <button id="themeToggle" class="theme-toggle" type="button">🌙 Dark mode</button>
+              <button id="compareShortcut" class="compare-button" type="button">Compare</button>
+            </div>
+          </div>
+          <label class="search-box" for="searchInput">
+            <span>🔎</span>
+            <input id="searchInput" type="text" placeholder="Search fruits or vegetables by name, nutrient, or benefit" />
+          </label>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="intro-panel">
+          <div>
+            <p class="section-kicker">Start here</p>
+            <h2>Select a category to continue</h2>
+            <p>
+              The experience begins with a clear choice between fruits and vegetables. You can also search from the home page to find an item immediately.
+            </p>
+          </div>
+          <div class="category-launcher">
+            <button class="category-card" data-category="fruit" type="button">
+              <div class="category-card-title">
+                <span>🍎</span>
+                <h3>Fruits</h3>
+              </div>
+              <p>Explore fruit choices for energy, hydration, immunity, and digestive support.</p>
+            </button>
+            <button class="category-card" data-category="vegetable" type="button">
+              <div class="category-card-title">
+                <span>🥦</span>
+                <h3>Vegetables</h3>
+              </div>
+              <p>Review vegetables linked to blood health, bone support, antioxidants, and daily vitality.</p>
+            </button>
+          </div>
+        </section>
+
+        <section id="fruitsSection" class="content-section hidden">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Selected category</p>
+              <h2>Fruits</h2>
+            </div>
+            <button class="back-link" id="backToHome" type="button">← Back to categories</button>
+          </div>
+          <div class="split-layout">
+            <div class="card-grid" id="fruitList"></div>
+            <div class="detail-stack" id="fruitDetails"></div>
+          </div>
+        </section>
+
+        <section id="vegetablesSection" class="content-section hidden">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Selected category</p>
+              <h2>Vegetables</h2>
+            </div>
+            <button class="back-link" id="backToHome2" type="button">← Back to categories</button>
+          </div>
+          <div class="split-layout">
+            <div class="card-grid" id="vegetableList"></div>
+            <div class="detail-stack" id="vegetableDetails"></div>
+          </div>
+        </section>
+
+        <section id="comparePanel" class="compare-panel hidden">
+          <div class="compare-panel-header">
+            <h3>Comparison workspace</h3>
+            <button id="closeCompare" type="button">Close</button>
+          </div>
+          <div class="comparison-controls">
+            <label>
+              Primary selection
+              <select id="compareOne">
+                {% for item in all_items %}
+                <option value="{{ item.name }}">{{ item.name }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>
+              Secondary selection
+              <select id="compareTwo">
+                {% for item in all_items %}
+                <option value="{{ item.name }}">{{ item.name }}</option>
+                {% endfor %}
+              </select>
+            </label>
+          </div>
+          <div class="comparison-grid">
+            <article class="comparison-card" id="comparisonOne"></article>
+            <article class="comparison-card" id="comparisonTwo"></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script id="fruitData" type="application/json">{{ fruits | tojson }}</script>
+    <script id="vegetableData" type="application/json">{{ vegetables | tojson }}</script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
